@@ -2868,8 +2868,10 @@ starts up to 48 ms late and ends as much early; its length stays exact.
 A frame lost anywhere else shows in the timestamps. Closing this needs
 the delay from somewhere other than the count: taking only the two
 measured encoders (an unmeasured browser is then refused), or a short
-calibration encode before each tone. Neither is built, and which, if
-either, is the owner's call.
+calibration encode before each tone. The owner decided to build neither
+(2026-11-29): the limit stays as it is written here. Neither measured
+encoder fails this way. The first way out would refuse every browser
+nobody has measured, and the second would encode twice for each tone.
 
 The selection's limits stay the page's: half a second to
 `max_clip_seconds`. `processSelection` holds the outer ones itself, half a
