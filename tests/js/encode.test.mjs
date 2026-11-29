@@ -963,8 +963,11 @@ test("the questions about support share one deadline", async (t) => {
   assert.equal(await supportedBitrate(2, { scope: { ...scope, AudioEncoder: SlowToRefuse } }), null);
   assert.equal(watch.delays.length, 4);
   assert.ok(watch.delays[0] <= SUPPORT_TIMEOUT_MS && watch.delays[0] > SUPPORT_TIMEOUT_MS - 50);
+  // A 100 ms timer can fire a fraction of a millisecond early by the clock
+  // the deadline is read from (seen in CI: 4900.12 ms left), so each question
+  // is allowed 10 ms over. A deadline of its own would be 100 ms over.
   watch.delays.forEach((delay, i) => {
-    assert.ok(delay <= SUPPORT_TIMEOUT_MS - i * 100, `question ${i} was given ${delay} ms`);
+    assert.ok(delay <= SUPPORT_TIMEOUT_MS - i * 100 + 10, `question ${i} was given ${delay} ms`);
   });
   assert.equal(watch.open.size, 0);
 });
