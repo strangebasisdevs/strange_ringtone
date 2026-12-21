@@ -15,7 +15,7 @@
 # Deno's official single-binary image (FROM scratch, the glibc build at
 # /deno). A named stage pinned by digest, so Dependabot's docker updater sees
 # and bumps it; nothing from it reaches the runtime but that one file.
-FROM denoland/deno:bin-2.9.8@sha256:b507583d3c68ba69f3ed2ce5969ae5b8b70f43421c781279c7aea06435263543 AS deno
+FROM denoland/deno:bin-2.9.9@sha256:74bca2de49326b26819757c96ba4f88a1dc38e4e63e02793a34891a5f5e704b9 AS deno
 
 # The same base and digest as core/Dockerfile, so both images move together.
 # util-linux's prlimit (the yt-dlp resource limits, 6) ships in this base
